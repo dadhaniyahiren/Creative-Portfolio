@@ -32,6 +32,8 @@ A high-contrast, motion-driven developer portfolio built with **React 19**, **Vi
 ## Project Structure
 
 ```text
+├── api/
+│   └── contact.js              # Vercel serverless function (/api/contact)
 ├── public/
 │   ├── Hiren_Dadhaniya_Resume.pdf
 │   └── images/                 # WebP portrait, client voices, and project screenshots
@@ -47,6 +49,7 @@ A high-contrast, motion-driven developer portfolio built with **React 19**, **Vi
 │   └── main.jsx
 ├── index.html
 ├── package.json
+├── vercel.json                 # Vercel SPA rewrites & /api route pass-through
 └── vite.config.js              # Integrates /api/contact middleware into dev & preview servers
 ```
 
@@ -91,6 +94,11 @@ Or serve the compiled `dist/` bundle and `/api/contact` endpoint with the standa
 npm run build
 npm start
 ```
+
+### 5. Deploying on Vercel
+
+1. Add `GMAIL_USER` and `GMAIL_APP_PASSWORD` under **Project Settings → Environment Variables** in Vercel (`.env` is gitignored and never pushed to GitHub).
+2. Vercel serves the SPA routes via `vercel.json` and executes `/api/contact` via the serverless function in `api/contact.js`.
 
 ---
 

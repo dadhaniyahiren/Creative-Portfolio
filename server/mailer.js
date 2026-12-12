@@ -88,6 +88,40 @@ function checkRateLimit(clientIp) {
 }
 
 function readSafeJsonBody(req) {
+  const declaredLen = Number(req.headers["content-length"] || 0);
+  if (declaredLen > MAX_BODY_BYTES) {
+    return Promise.reject(createHttpError("Payload too large.", 413));
+  }
+
+  if (req.body !== undefined && req.body !== null) {
+    try {
+      let parsed = req.body;
+      if (Buffer.isBuffer(parsed)) {
+        if (parsed.length > MAX_BODY_BYTES) {
+          return Promise.reject(createHttpError("Payload too large.", 413));
+        }
+        parsed = JSON.parse(parsed.toString("utf8") || "{}");
+      } else if (typeof parsed === "string") {
+        if (Buffer.byteLength(parsed, "utf8") > MAX_BODY_BYTES) {
+          return Promise.reject(createHttpError("Payload too large.", 413));
+        }
+        parsed = parsed ? JSON.parse(parsed) : {};
+      } else if (
+        typeof parsed !== "object" ||
+        Buffer.byteLength(JSON.stringify(parsed), "utf8") > MAX_BODY_BYTES
+      ) {
+        return Promise.reject(createHttpError("Payload too large.", 413));
+      }
+
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || hasUnsafeKey(parsed)) {
+        return Promise.reject(createHttpError("Invalid inquiry payload.", 400));
+      }
+      return Promise.resolve(parsed);
+    } catch {
+      return Promise.reject(createHttpError("Invalid JSON body.", 400));
+    }
+  }
+
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
@@ -126,11 +160,14 @@ function readSafeJsonBody(req) {
 }
 
 function validateOrigin(req) {
-  const host = req.headers.host;
   const origin = req.headers.origin;
-  if (!origin || !host) return true;
+  const hosts = [req.headers["x-forwarded-host"], req.headers.host]
+    .flatMap((v) => String(v || "").split(","))
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  if (!origin || hosts.length === 0) return true;
   try {
-    return new URL(origin).host === host;
+    return hosts.includes(new URL(origin).host.toLowerCase());
   } catch {
     return false;
   }
@@ -315,6 +352,11 @@ export async function handleContactRequest(req, res) {
     res.end(JSON.stringify(body));
   };
 
+  if (req.method !== "POST") {
+    sendJson(405, { ok: false, error: "Method not allowed." }, { Allow: "POST" });
+    return;
+  }
+
   if (!validateOrigin(req)) {
     sendJson(403, { ok: false, error: "Forbidden request origin." });
     return;
@@ -350,7 +392,7 @@ export async function handleContactRequest(req, res) {
   } catch (err) {
     const status = err.statusCode || 500;
     const safeMsg =
-      status < 500
+      status < 500 || status === 502 || status === 503
         ? err.message
         : "Unable to process your inquiry right now. Please try again later.";
     sendJson(status, { ok: false, error: safeMsg });
