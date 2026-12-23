@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import ContactFooter from "./components/ContactFooter";
 import ContactPage from "./components/ContactPage";
+import Faq from "./components/Faq";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Preloader from "./components/Preloader";
@@ -11,6 +12,7 @@ import Voices from "./components/Voices";
 import Work from "./components/Work";
 import WorkPage from "./components/WorkPage";
 import { useAdaptiveGrid } from "./hooks/useAdaptiveGrid";
+import { useDocumentMeta } from "./hooks/useDocumentMeta";
 import { useLenis } from "./hooks/useLenis";
 import { useReducedMotion } from "./hooks/useReducedMotion";
 
@@ -32,6 +34,7 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState(() =>
     normalizeRoute(window.location.pathname)
   );
+  useDocumentMeta(currentPath);
   const [pendingScrollTarget, setPendingScrollTarget] = useState(null);
 
   useEffect(() => {
@@ -174,6 +177,7 @@ export default function App() {
               onModalChange={setModalOpen}
             />
             <Voices />
+            <Faq />
           </>
         )}
       </main>

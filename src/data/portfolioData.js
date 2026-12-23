@@ -230,9 +230,9 @@ export const RESUME_DATA = {
   fullName: "Hiren Dadhaniya",
   role: "Front-End Developer",
   phone: "+91 6352496374",
-  resumeEmail: "dadhaniyahiren2580@gmail.com",
-  website: "https://hirendadhaniya.vercel.app",
-  websiteLabel: "hirendadhaniya.vercel.app",
+  resumeEmail: "dadhaniyahiren25@gmail.com",
+  website: "https://dadhaniyahiren.vercel.app",
+  websiteLabel: "dadhaniyahiren.vercel.app",
   location: "India (IST) · Remote Worldwide",
   pdfUrl: "/Hiren_Dadhaniya_Resume.pdf",
   pdfFileName: "Hiren_Dadhaniya_Resume.pdf",
@@ -327,3 +327,36 @@ export const RESUME_DATA = {
     },
   ],
 };
+
+export const FAQ_ITEMS = [
+  {
+    question: "Who is Hiren Dadhaniya?",
+    answer:
+      "Hiren Dadhaniya (Hiren Studio) is a Creative Developer, Design Engineer, and Full-Stack Web Developer based in India (IST). He holds a BCA degree, is pursuing an M.Sc. in IT, and specializes in interactive React 19, GSAP, Three.js/WebGL, and Node.js applications.",
+  },
+  {
+    question: "What services does Hiren Studio offer?",
+    answer:
+      "Hiren Studio offers interactive websites, WebGL and Three.js 3D experiences, kinetic design systems, full-stack web applications (React, Node.js, MongoDB, MySQL, Razorpay), and performance/motion audits for founders, studios, and growing businesses.",
+  },
+  {
+    question: "How much does a website or custom web app cost?",
+    answer:
+      "Project budgets typically fall into four INR tiers based on scope: under ₹30,000 for focused landing pages, ₹30,000–₹1,00,000 for custom portfolio or business websites, ₹1,00,000–₹3,00,000 for interactive WebGL or full-stack platforms, and ₹3,00,000+ for complex multi-role systems. Custom quotes are available on the Contact page.",
+  },
+  {
+    question: "What tech stack does Hiren specialize in?",
+    answer:
+      "Frontend: React 19, JavaScript, TypeScript, Vite, Tailwind CSS, GSAP, Framer Motion, Three.js, and OGL (WebGL). Backend and databases: Node.js, Express.js, MongoDB, MySQL, Supabase, PHP, and Razorpay payment integration.",
+  },
+  {
+    question: "Is Hiren available for freelance or remote work?",
+    answer:
+      "Yes. Hiren is available for select freelance builds, creative frontend collaborations, and full-stack projects worldwide on a remote basis from India (IST, UTC+5:30), with typical email responses within 24 hours.",
+  },
+  {
+    question: "How long does a typical project take?",
+    answer:
+      "Focused landing pages and portfolio sites usually take 2–3 weeks. Interactive WebGL experiences and full-stack web applications with authentication or payments typically take 4–8 weeks depending on scope and revisions.",
+  },
+];

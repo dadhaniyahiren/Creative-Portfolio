@@ -1,0 +1,34 @@
+# Hiren Dadhaniya (Hiren Studio)
+
+> Creative Developer, Design Engineer, and Full-Stack Web Developer based in India (IST), available for remote freelance builds and collaborations worldwide.
+
+## Primary Pages
+
+- [Home](https://dadhaniyahiren.vercel.app/): Portfolio overview, craft principles, featured work, client testimonials, and FAQs.
+- [Selected Works](https://dadhaniyahiren.vercel.app/work): Complete project archive with case studies, stacks, live demos, and GitHub repositories.
+- [Resume](https://dadhaniyahiren.vercel.app/resume): Education, work experience, skills, and downloadable PDF resume (`https://dadhaniyahiren.vercel.app/Hiren_Dadhaniya_Resume.pdf`).
+- [Contact](https://dadhaniyahiren.vercel.app/contact): Project inquiry form, INR budget tiers, and direct email contact.
+
+## Key Facts
+
+- **Name:** Hiren Dadhaniya (Brand: Hiren Studio)
+- **Role:** Creative Developer & Front-End Developer
+- **Location:** India (IST, UTC+5:30) — Remote Worldwide
+- **Email:** dadhaniyahiren25@gmail.com
+- **Education:** Bachelor of Computer Applications (BCA, Graduated); M.Sc. in Information Technology (Pursuing)
+- **Experience:** Front-End Developer at Orionik Technologies Pvt. Ltd. (2024, 4 Months)
+- **Core Stack:** React 19, TypeScript, Vite, GSAP, Framer Motion, Three.js / WebGL (OGL), Tailwind CSS, Node.js, Express.js, MongoDB, MySQL, Supabase, PHP
+
+## Featured Projects
+
+- **Celestial Hand — Saturn 3D:** Gesture-controlled 3D cosmic particle system using React 19, Three.js, React Three Fiber, TypeScript, and Google Gemini AI. Live: https://celestial-hand-saturn-particle-syst.vercel.app | Repo: https://github.com/dadhaniyahiren/Celestial-Hand-Saturn-Particle-System
+- **Daredevil — Organic Reveal:** Interactive dual-identity cursor reveal web app with Framer Motion spring physics and TypeScript. Live: https://daredevil-organic-reveal-interactiv.vercel.app | Repo: https://github.com/dadhaniyahiren/Daredevil-Organic-Reveal---Interactive-Web-Application-
+- **Drift Car — GSAP:** Full-stack car drifting show and ticket booking platform with scroll-linked 33-frame GSAP sequence, Node.js/MongoDB portals, and Razorpay checkout. Repo: https://github.com/dadhaniyahiren/Drift-car-using-GSAP
+- **CORNER — Cafe Management:** Full-stack cafe storefront, table reservation system, admin dashboard, and Razorpay billing built with PHP and MySQL. Repo: https://github.com/dadhaniyahiren/Cafe-Managment-System
+- **Titan Fit — Gym Management:** Full-stack gym management platform with membership tiers, trainer schedules, and onboarding built with React, Tailwind CSS, and Node.js.
+
+## Social Profiles
+
+- GitHub: https://github.com/dadhaniyahiren
+- LinkedIn: https://www.linkedin.com/in/hiren-dadhaniya-364159319/
+- Instagram: https://www.instagram.com/hiren_for_real_/?hl=en

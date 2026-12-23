@@ -20,35 +20,9 @@ export default function Hero() {
 
   return (
     <section id="top" className="hero">
-      <div className="hero-top">
-        <h2 className="hero-roles">
-          {SITE_META.heroRoles.map((role, i) => (
-            <span className="line-mask" key={role}>
-              <span
-                className={`line-inner${armed ? " is-revealed" : ""}`}
-                style={{
-                  transitionDelay: reducedMotion ? "0ms" : `${2700 + i * 80}ms`,
-                }}
-              >
-                {role}
-              </span>
-            </span>
-          ))}
-        </h2>
-
-        <p
-          className={`hero-desc${armed ? " is-revealed" : ""}`}
-          style={{
-            transitionDelay: reducedMotion ? "0ms" : "2900ms",
-          }}
-        >
-          {SITE_META.heroDescription}
-        </p>
-      </div>
-
       <h1
         className="hero-name"
-        aria-label={SITE_META.heroLines.join(" ")}
+        aria-label={`${SITE_META.heroLines.join(" ")} — ${SITE_META.brandName}, Creative Developer`}
       >
         {SITE_META.heroLines.map((line, lineIdx) => (
           <span className="hero-name-line" key={line}>
@@ -69,6 +43,32 @@ export default function Hero() {
           </span>
         ))}
       </h1>
+
+      <div className="hero-top">
+        <p className="hero-roles">
+          {SITE_META.heroRoles.map((role, i) => (
+            <span className="line-mask" key={role}>
+              <span
+                className={`line-inner${armed ? " is-revealed" : ""}`}
+                style={{
+                  transitionDelay: reducedMotion ? "0ms" : `${2700 + i * 80}ms`,
+                }}
+              >
+                {role}
+              </span>
+            </span>
+          ))}
+        </p>
+
+        <p
+          className={`hero-desc${armed ? " is-revealed" : ""}`}
+          style={{
+            transitionDelay: reducedMotion ? "0ms" : "2900ms",
+          }}
+        >
+          {SITE_META.heroDescription}
+        </p>
+      </div>
 
       <div className="hero-portrait-wrap">
         <LiquidImage

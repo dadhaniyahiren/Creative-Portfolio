@@ -13,10 +13,11 @@ export default function Story() {
             Code is a visual medium.
           </RevealLines>
           <RevealBlock as="p" type="body" className="story-lead">
-            For over six years I&apos;ve lived at the intersection of engineering
-            and motion design. From raw GLSL shaders and custom spring engines
-            to production React architectures serving millions, every pixel is
-            built to feel alive — fast, tactile, and unmistakably intentional.
+            Hiren Dadhaniya (Hiren Studio) is a Creative Developer and Front-End
+            Architect based in India, holding a BCA and pursuing an M.Sc. in IT.
+            After shipping production interfaces at Orionik Technologies, I
+            build responsive React 19 apps, GSAP motion sequences, and real-time
+            Three.js/WebGL experiences that stay crisp and fast on every screen.
           </RevealBlock>
         </div>
 
